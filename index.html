@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Studio X Labs — Your Intelligent Assistant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ===== ANIMATED BACKGROUND ===== -->
+<div class="bg-layer">
+  <div class="grid-floor"></div>
+  <div class="aurora aurora-1"></div>
+  <div class="aurora aurora-2"></div>
+  <div class="aurora aurora-3"></div>
+  <canvas id="particles"></canvas>
+</div>
+
+<div class="app-shell">
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-top">
+      <div class="logo">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40" class="logo-svg">
+            <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" class="logo-hex"/>
+            <polygon points="20,10 28,14.5 28,25.5 20,30 12,25.5 12,14.5" class="logo-hex-inner"/>
+            <circle cx="20" cy="20" r="3.4" class="logo-core"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <span class="logo-title">STUDIO X</span>
+          <span class="logo-sub">LABS</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle navigation">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="nav-list">
+      <button class="nav-item active" data-target="hero">
+        <span class="nav-icon" data-icon="chat"></span>
+        <span class="nav-label">AI Chat</span>
+      </button>
+      <button class="nav-item" data-target="learn">
+        <span class="nav-icon" data-icon="learn"></span>
+        <span class="nav-label">Learn</span>
+      </button>
+      <button class="nav-item" data-target="projects">
+        <span class="nav-icon" data-icon="projects"></span>
+        <span class="nav-label">Projects</span>
+      </button>
+      <button class="nav-item" data-target="video">
+        <span class="nav-icon" data-icon="video"></span>
+        <span class="nav-label">Video Editing</span>
+      </button>
+      <button class="nav-item" data-target="photo">
+        <span class="nav-icon" data-icon="photo"></span>
+        <span class="nav-label">Photo Editing</span>
+      </button>
+      <button class="nav-item" data-target="music">
+        <span class="nav-icon" data-icon="music"></span>
+        <span class="nav-label">Music</span>
+      </button>
+      <button class="nav-item" data-target="community">
+        <span class="nav-icon" data-icon="community"></span>
+        <span class="nav-label">Community</span>
+      </button>
+      <button class="nav-item" data-target="analytics">
+        <span class="nav-icon" data-icon="analytics"></span>
+        <span class="nav-label">Analytics</span>
+      </button>
+      <button class="nav-item" data-target="settings">
+        <span class="nav-icon" data-icon="settings"></span>
+        <span class="nav-label">Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="user-card">
+        <div class="user-avatar">
+          <span class="avatar-pulse"></span>
+          GX
+        </div>
+        <div class="user-meta">
+          <span class="user-name">Guest Operator</span>
+          <span class="user-status"><i class="status-dot"></i> Online</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <!-- ===== MAIN ===== -->
+  <main class="main-area" id="mainArea">
+
+    <!-- ---------- HERO ---------- -->
+    <section class="panel hero-section" id="hero">
+      <div class="topbar">
+        <button class="icon-btn mobile-only" id="openSidebar" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="topbar-pill">
+          <i class="status-dot"></i>
+          <span>NEURAL CORE ONLINE</span>
+        </div>
+        <div class="topbar-clock" id="clock">00:00:00</div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">// SYSTEM INITIALIZED</span>
+          <h1 class="hero-title">
+            HELLO, I'M <span class="grad-text">STUDIO X AI</span>
+          </h1>
+          <p class="hero-subtitle">Your Intelligent Assistant</p>
+          <p class="hero-desc">
+            A unified intelligence for creation, code, sound and vision —
+            built to think, generate and respond in real time.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroChatBtn">
+              <span>Launch Conversation</span>
+              <svg viewBox="0 0 24 24" class="btn-arrow"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </button>
+            <button class="btn btn-ghost" data-target="learn">Explore Capabilities</button>
+          </div>
+        </div>
+
+        <div class="hero-globe-wrap">
+          <div class="globe-rings">
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+          </div>
+          <div class="globe">
+            <div class="globe-core"></div>
+            <svg class="globe-lines" viewBox="0 0 300 300">
+              <ellipse cx="150" cy="150" rx="130" ry="46" class="lat"/>
+              <ellipse cx="150" cy="150" rx="130" ry="90" class="lat"/>
+              <ellipse cx="150" cy="150" rx="46" ry="130" class="lon"/>
+              <ellipse cx="150" cy="150" rx="90" ry="130" class="lon"/>
+              <circle cx="150" cy="150" r="130" class="equator"/>
+            </svg>
+            <div class="globe-scan"></div>
+            <div class="globe-dot d1"></div>
+            <div class="globe-dot d2"></div>
+            <div class="globe-dot d3"></div>
+          </div>
+          <span class="globe-caption">HOLO-CORE v4.2</span>
+        </div>
+      </div>
+
+      <!-- System status panel -->
+      <div class="status-panel glass">
+        <div class="status-item">
+          <span class="status-label">Neural Load</span>
+          <div class="bar"><div class="bar-fill" style="--val:72%"></div></div>
+          <span class="status-val">72%</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Response Engine</span>
+          <div class="bar"><div class="bar-fill cyan" style="--val:94%"></div></div>
+          <span class="status-val">94%</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Knowledge Sync</span>
+          <div class="bar"><div class="bar-fill purple" style="--val:88%"></div></div>
+          <span class="status-val">88%</span>
+        </div>
+        <div class="status-item">
+          <span class="status-label">Latency</span>
+          <span class="status-val mono">18ms</span>
+        </div>
+      </div>
+
+      <!-- Capability cards -->
+      <div class="section-head">
+        <h2>AI Capabilities</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="card-grid">
+        <article class="cap-card glass">
+          <div class="cap-icon icon-code"></div>
+          <h3>Code Generation</h3>
+          <p>Write, debug and refactor across any language — instantly.</p>
+        </article>
+        <article class="cap-card glass">
+          <div class="cap-icon icon-science"></div>
+          <h3>Science Engine</h3>
+          <p>Physics, chemistry, biology — explained at any depth.</p>
+        </article>
+        <article class="cap-card glass">
+          <div class="cap-icon icon-math"></div>
+          <h3>Mathematics</h3>
+          <p>From algebra to calculus, solved and explained step by step.</p>
+        </article>
+        <article class="cap-card glass">
+          <div class="cap-icon icon-music"></div>
+          <h3>Music Composer</h3>
+          <p>Theory, chord progressions, and production guidance.</p>
+        </article>
+        <article class="cap-card glass">
+          <div class="cap-icon icon-photo"></div>
+          <h3>Photo Studio</h3>
+          <p>Editing workflows, color grading, retouching techniques.</p>
+        </article>
+        <article class="cap-card glass">
+          <div class="cap-icon icon-video"></div>
+          <h3>Video Lab</h3>
+          <p>Cuts, transitions, color, sound design — guided end to end.</p>
+        </article>
+      </div>
+
+      <!-- Knowledge engine + motivation -->
+      <div class="dual-panel">
+        <div class="glass info-panel knowledge-panel">
+          <div class="info-panel-head">
+            <span class="pulse-dot"></span>
+            <h3>Knowledge Engine</h3>
+          </div>
+          <p>Cross-referencing millions of data vectors in real time to deliver grounded, accurate answers across every domain.</p>
+          <div class="mini-stats">
+            <div><strong>12.4M</strong><span>Vectors Indexed</span></div>
+            <div><strong>340+</strong><span>Domains</span></div>
+            <div><strong>0.2s</strong><span>Avg Recall</span></div>
+          </div>
+        </div>
+        <div class="glass info-panel motivation-panel">
+          <div class="info-panel-head">
+            <span class="pulse-dot cyan"></span>
+            <h3>Daily Transmission</h3>
+          </div>
+          <p class="motivation-quote" id="motivationQuote">
+            "Every great system was once just a single line of code, written by someone who refused to stop."
+          </p>
+          <button class="btn btn-ghost small" id="newMotivation">New Transmission</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- CHAT ---------- -->
+    <section class="panel chat-section" id="chatSection">
+      <div class="chat-header glass">
+        <div class="chat-header-left">
+          <div class="ai-avatar"><span></span></div>
+          <div>
+            <h2>Studio X AI</h2>
+            <span class="chat-status"><i class="status-dot"></i> Active &amp; Listening</span>
+          </div>
+        </div>
+        <button class="icon-btn" id="clearChat" title="Clear conversation">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2m3 0-1 14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2L4 6"/></svg>
+        </button>
+      </div>
+
+      <div class="chat-window glass" id="chatWindow">
+        <!-- messages injected here -->
+      </div>
+
+      <div class="typing-indicator" id="typingIndicator" hidden>
+        <div class="ai-avatar small"><span></span></div>
+        <div class="typing-bubble">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <button class="mic-btn" id="micBtn" title="Voice input">
+          <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v4M8 23h8"/></svg>
+        </button>
+
+        <div class="input-glow-wrap">
+          <input
+            type="text"
+            id="userInput"
+            class="user-input"
+            placeholder="Ask me anything…"
+            autocomplete="off"
+          />
+        </div>
+
+        <button class="send-btn" id="sendBtn" title="Send message">
+          <svg viewBox="0 0 100 100" class="hex-bg">
+            <polygon points="50,3 93,26 93,74 50,97 7,74 7,26"/>
+          </svg>
+          <svg viewBox="0 0 24 24" class="send-icon"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send · Studio X AI can make mistakes, verify important info.</p>
+    </section>
+
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
